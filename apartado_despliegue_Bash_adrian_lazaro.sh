@@ -15,6 +15,7 @@ fi
 
 # activating the virtual environment
 source despliegue_bash/bin/activate
+echo "Virtual Env correctly started"
 
 # Upgrading the pip just in case
 pip install --upgrade pip
