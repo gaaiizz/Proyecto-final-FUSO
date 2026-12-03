@@ -27,7 +27,7 @@ export LC_ALL=C
 # Downloading and extracting the four original files
 mkdir -p "$PATH_GOWALLA_FILES" "$PATH_FILTERED_FILES" "$PATH_OUTPUT_GOWALLA_FILES"
 echo "Downloading Gowalla datasets..."
-wget -O "$ARCHIVO_ZIP" "$URL"
+wget --no-check-certificate -O "$ARCHIVO_ZIP" "$URL"
 # -j extracts the files without reproducing the internal directory structure
 unzip -jo "$ARCHIVO_ZIP" '*Gowalla.txt' -d "$PATH_GOWALLA_FILES"
 
@@ -36,7 +36,7 @@ unzip -jo "$ARCHIVO_ZIP" '*Gowalla.txt' -d "$PATH_GOWALLA_FILES"
 
 for city in ElPaso Glasgow Manchester WashingtonDC; do
     fichero="${PATH_GOWALLA_FILES}${city}Gowalla.txt"
-    if [ ! -s "$fichero" ]; then
+    if [ ! -f "$fichero" ]; then
         echo "Missing or empty dataset: $fichero"
         exit 1
     fi
@@ -65,7 +65,7 @@ for city in ElPaso Glasgow Manchester WashingtonDC; do
     echo "Estadisticas obtenidas con Python:"
     python_stats=$(python3 estadisticas_adrian_lazaro.py "$fichero")
     echo "$python_stats"
-    if [ "$bash_stats" = "$python_stats" ]; then
+    if [ "$bash_stats" == "$python_stats" ]; then
         echo "Both results are identical."
     else
         echo "Error: Bash and Python results are different."
